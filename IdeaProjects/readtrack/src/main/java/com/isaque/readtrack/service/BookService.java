@@ -6,16 +6,16 @@ import com.isaque.readtrack.repository.BookRepository; // Imports the Repository
 import lombok.RequiredArgsConstructor; // Imports the dependence injector from lombok
 import org.springframework.stereotype.Service; // imports the Service notation
 
-@Service // Tells spring about this class are business rule
-@RequiredArgsConstructor // automatically creates the dependences injection for final variables
+@Service // Tells spring that this class contains business rule
+@RequiredArgsConstructor // automatically creates the dependency injection for final variables
 public class BookService {
 
-    // Injects the repository to use the DB comands
+    // Injects the repository to use the DB commands
     private final BookRepository bookRepository;
 
     public Book saveBook(CreateBookDTO dto) {
 
-        // New null Book entity
+        // New empty Book entity
         Book newBook = new Book();
 
         // Copy data from DTO (that came from internet (API)) to the entity
